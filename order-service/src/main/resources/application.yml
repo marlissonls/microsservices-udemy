@@ -1,2 +1,9 @@
 server:
   port: 3000
+
+spring:
+
+  data:
+    mongodb:
+      database: order_db
+      uri: ${MONGO_DB_URI}

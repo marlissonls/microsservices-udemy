@@ -1,0 +1,10 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Logs e arquivos temporários gerais
+*.log
