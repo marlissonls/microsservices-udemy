@@ -2,8 +2,22 @@ server:
   port: 3000
 
 spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER:localhost:9092}
+    topic: # custom
+      start-saga: start-saga
+      notify-ending: notify-ending
+    consumer:
+      group-id: order-group
+      auto-offset-reset: latest # entender tradeoffs de earliest x latest
 
   data:
     mongodb:
       database: order_db
       uri: ${MONGO_DB_URI}
+
+logging:
+  level:
+    org:
+      apache:
+        kafka: OFF

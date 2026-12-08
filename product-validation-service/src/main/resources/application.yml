@@ -3,6 +3,16 @@ server:
 
 spring:
 
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER:localhost:9092}
+    topic: # custom
+      product-validation-success: product-validation-success
+      product-validation-fail: product-validation-fail
+      orchestrator: orchestrator
+    consumer:
+      group-id: product-validation-group
+      auto-offset-reset: latest
+
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://${POSTGRES_DB_HOST:localhost}:${POSTGRES_DB_PORT:5432}/${POSTGRES_DB_NAME:product_db}?sslmode=require
@@ -15,3 +25,9 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+logging:
+  level:
+    org:
+      apache:
+        kafka: OFF
